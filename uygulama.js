@@ -29,6 +29,15 @@ function bildir(metin, sure = 2000) {
   bildirimSaati = setTimeout(() => { $('bildirim').textContent = ''; }, sure);
 }
 
+async function kopyala(deger, mesaj, sure) {
+  try {
+    await navigator.clipboard.writeText(deger);
+    bildir(mesaj, sure);
+  } catch {
+    bildir('Kopyalanamadı');
+  }
+}
+
 function formlariTemizle() {
   for (const form of document.forms) form.reset();
   for (const hata of document.querySelectorAll('.hata')) hata.textContent = '';
@@ -69,6 +78,15 @@ function listeyiCiz() {
     dugme.append(kayit.ad, alt);
     dugme.addEventListener('click', () => formuAc(kayit));
     satir.append(dugme);
+    if (kayit.sifre) {
+      const kopya = document.createElement('button');
+      kopya.type = 'button';
+      kopya.className = 'kisa';
+      kopya.textContent = 'Kopyala';
+      kopya.setAttribute('aria-label', `${kayit.ad} şifresini kopyala`);
+      kopya.addEventListener('click', () => kopyala(kayit.sifre, 'Şifre kopyalandı'));
+      satir.append(kopya);
+    }
     return satir;
   }));
   $('liste-bos').textContent = bulunan.length ? '' : oturum.kayitlar.length ? 'Sonuç yok.' : 'Henüz kayıt yok. "+ Ekle" ile başla.';
@@ -198,25 +216,13 @@ $('yedek-al').addEventListener('click', async () => {
   }
 });
 
-$('yedek-kopyala').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(localStorage.getItem(KASA));
-    bildir('Şifreli yedek kopyalandı. Notlar\'a yapıştır.', 5000);
-  } catch {
-    bildir('Kopyalanamadı');
-  }
-});
+$('yedek-kopyala').addEventListener('click', () => kopyala(localStorage.getItem(KASA), 'Şifreli yedek kopyalandı. Notlar\'a yapıştır.', 5000));
 
 for (const alan of ['kullanici', 'mail', 'sifre']) {
-  $(`kopyala-${alan}`).addEventListener('click', async () => {
+  $(`kopyala-${alan}`).addEventListener('click', () => {
     const deger = $(alan).value;
-    if (!deger) return bildir('Bu alan boş');
-    try {
-      await navigator.clipboard.writeText(deger);
-      bildir('Kopyalandı');
-    } catch {
-      bildir('Kopyalanamadı');
-    }
+    if (deger) kopyala(deger, 'Kopyalandı');
+    else bildir('Bu alan boş');
   });
 }
 

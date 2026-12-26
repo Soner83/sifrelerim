@@ -51,11 +51,13 @@ button:disabled { opacity: .5; }
 #arama { background: var(--kart); }
 #liste { list-style: none; padding: 0; overflow: hidden; }
 #liste:empty { display: none; }
+#liste li { display: flex; align-items: center; }
 #liste li + li { border-top: 1px solid var(--cizgi); }
-#liste button {
-  display: block; margin: 0; padding: 10px 14px; text-align: left; border: 0; border-radius: 0;
+#liste button:not(.kisa) {
+  flex: 1; min-width: 0; margin: 0; padding: 10px 14px; text-align: left; border: 0; border-radius: 0;
   color: var(--yazi); overflow-wrap: anywhere;
 }
+#liste .kisa { margin-right: 10px; font-size: 15px; }
 #liste button:focus-visible { outline-offset: -3px; }
 #liste small { display: block; font-size: 14px; font-weight: 400; color: var(--soluk); }
 footer { margin-top: 28px; }
