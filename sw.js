@@ -1,5 +1,5 @@
 // Dosyalardan biri değişince numarayı artır, yoksa telefon eski sürümü açar.
-const SURUM = 'sifrelerim-4';
+const SURUM = 'sifrelerim-5';
 const DOSYALAR = ['./', 'index.html', 'stil.css', 'uygulama.js', 'kasa.js', 'manifest.webmanifest', 'ikon-180.png', 'ikon-512.png'];
 
 self.addEventListener('install', (olay) => {

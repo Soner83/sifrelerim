@@ -48,10 +48,12 @@ button:disabled { opacity: .5; }
 :focus-visible { outline: 3px solid var(--ana); outline-offset: 2px; }
 .satir { display: flex; gap: 6px; }
 .satir button { padding: 8px 10px; font-size: 15px; }
-#ara-form {
-  display: flex; gap: 8px; position: sticky; top: env(safe-area-inset-top); z-index: 1;
-  padding: 6px 0 10px; background: var(--zemin);
+#ust {
+  --bosluk: calc(env(safe-area-inset-top) + 20px);
+  position: sticky; top: 0; z-index: 1; background: var(--zemin);
+  margin-top: calc(-1 * var(--bosluk)); padding: var(--bosluk) 0 10px;
 }
+#ara-form { display: flex; gap: 8px; }
 #arama { background: var(--kart); }
 #liste { list-style: none; padding: 0; overflow: hidden; }
 #liste:empty { display: none; }
