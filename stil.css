@@ -28,7 +28,7 @@ header h1 { margin: 0; }
 .adimlar li { padding: 6px 0; }
 label { display: block; font-size: 14px; color: var(--soluk); margin: 12px 0 4px; }
 label:first-child { margin-top: 0; }
-input {
+input, textarea {
   width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 17px;
   color: var(--yazi); background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 10px;
 }

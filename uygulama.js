@@ -7,7 +7,8 @@ const HATALAR = {
   KISA: 'Ana parola en az 8 karakter olmalı.',
   FARKLI: 'İki parola aynı değil.',
   PAROLA: 'Parola yanlış ya da dosya bozuk.',
-  DOSYA: 'Bu dosya bir ŞİFRELERİM yedeği değil.',
+  DOSYA: 'Bu bir ŞİFRELERİM yedeği değil.',
+  BOS: 'Yedek dosyasını seç ya da yedek metnini yapıştır.',
   YAZMA: 'Kaydedilemedi. Telefonda yer olduğundan emin olup tekrar dene.',
 };
 
@@ -22,10 +23,10 @@ function goster(ekran) {
   scrollTo(0, 0);
 }
 
-function bildir(metin) {
+function bildir(metin, sure = 2000) {
   $('bildirim').textContent = metin;
   clearTimeout(bildirimSaati);
-  bildirimSaati = setTimeout(() => { $('bildirim').textContent = ''; }, 2000);
+  bildirimSaati = setTimeout(() => { $('bildirim').textContent = ''; }, sure);
 }
 
 function formlariTemizle() {
@@ -72,7 +73,7 @@ function listeyiCiz() {
   }));
   $('liste-bos').textContent = bulunan.length ? '' : oturum.kayitlar.length ? 'Sonuç yok.' : 'Henüz kayıt yok. "+ Ekle" ile başla.';
   const tarih = localStorage.getItem(YEDEK);
-  $('yedek-durum').textContent = tarih ? `Son yedek: ${new Date(tarih).toLocaleDateString('tr-TR')}` : 'Yedek alınmadı';
+  $('yedek-durum').textContent = tarih ? `Son yedek dosyası: ${new Date(tarih).toLocaleDateString('tr-TR')}` : 'Henüz yedek alınmadı.';
 }
 
 function listeyeDon() {
@@ -159,9 +160,11 @@ $('sil').addEventListener('click', () => {
 gonderince('yukle-form', 'yukle-tamam', 'yukle-hata', async () => {
   const o = oturum;
   const dosya = $('yukle-dosya').files[0];
-  if (!dosya || dosya.size > 5e6) throw new Error('DOSYA');
+  const yapistirilan = $('yukle-metin').value.trim();
+  if (!dosya && !yapistirilan) throw new Error('BOS');
+  if (dosya?.size > 5e6) throw new Error('DOSYA');
   let paket;
-  try { paket = JSON.parse(await dosya.text()); } catch { throw new Error('DOSYA'); }
+  try { paket = JSON.parse(yapistirilan || await dosya.text()); } catch { throw new Error('DOSYA'); }
   const yeni = await ac(paket, $('yukle-parola').value);
   if (oturum !== o) return; // beklerken kilitlendi
   if (o && !confirm(`Telefondaki ${o.kayitlar.length} kaydın yerine yedekteki ${yeni.kayitlar.length} kayıt konacak. Geri alınamaz.`)) return;
@@ -176,7 +179,8 @@ $('yedek-al').addEventListener('click', async () => {
   const ad = `sifrelerim-yedek-${new Date().toLocaleDateString('sv-SE')}.txt`;
   const dosya = new File([localStorage.getItem(KASA)], ad, { type: 'text/plain' });
   try {
-    if (navigator.canShare?.({ files: [dosya] })) {
+    // Paylaşım penceresinde "Dosyalara Kaydet" yalnız iPhone'da var; bilgisayarda dosya indirilir.
+    if (navigator.standalone && navigator.canShare?.({ files: [dosya] })) {
       await navigator.share({ files: [dosya] });
     } else {
       const bag = document.createElement('a');
@@ -188,7 +192,18 @@ $('yedek-al').addEventListener('click', async () => {
     localStorage.setItem(YEDEK, new Date().toISOString());
     if (oturum) listeyiCiz();
   } catch (hata) {
-    if (hata.name !== 'AbortError') bildir('Yedek alınamadı');
+    $('yedek-durum').textContent = hata.name === 'AbortError'
+      ? 'Yedek alınmadı: paylaşım penceresi kapatıldı.'
+      : `Yedek alınamadı (${hata.name}). "Yedeği kopyala"yı dene.`;
+  }
+});
+
+$('yedek-kopyala').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(localStorage.getItem(KASA));
+    bildir('Şifreli yedek kopyalandı. Notlar\'a yapıştır.', 5000);
+  } catch {
+    bildir('Kopyalanamadı');
   }
 });
 

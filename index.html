@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ŞİFRELERİM">
 <title>ŞİFRELERİM</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -73,6 +74,7 @@
   <p id="liste-bos" class="soluk"></p>
   <footer>
     <button id="yedek-al" type="button">Yedek al</button>
+    <button id="yedek-kopyala" type="button">Yedeği kopyala</button>
     <button id="yedek-yukle" type="button">Yedekten yükle</button>
     <button id="kilitle" type="button">Kilitle</button>
     <p id="yedek-durum" class="soluk"></p>
@@ -114,7 +116,9 @@
   <form id="yukle-form" autocomplete="off">
     <div class="kart">
       <label for="yukle-dosya">Yedek dosyası</label>
-      <input id="yukle-dosya" type="file" required>
+      <input id="yukle-dosya" type="file">
+      <label for="yukle-metin">ya da kopyaladığın yedek metni</label>
+      <textarea id="yukle-metin" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></textarea>
       <label for="yukle-parola">Yedeğin ana parolası</label>
       <input id="yukle-parola" type="password" required autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
     </div>
