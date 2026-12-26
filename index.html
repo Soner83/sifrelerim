@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ŞİFRELERİM">
+<title>ŞİFRELERİM</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-180.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="stylesheet" href="stil.css">
+<script type="module" src="uygulama.js"></script>
+</head>
+<body>
+<main>
+
+<section id="ekran-kur-ios" hidden>
+  <h1>ŞİFRELERİM</h1>
+  <p>Önce uygulamayı ana ekrana ekle:</p>
+  <ol class="kart adimlar">
+    <li>Safari'de <b>Paylaş</b> düğmesine bas.</li>
+    <li><b>Ana Ekrana Ekle</b>'yi seç, sonra <b>Ekle</b>'ye bas.</li>
+    <li>Ana ekrandaki <b>ŞİFRELERİM</b> simgesinden aç.</li>
+  </ol>
+</section>
+
+<section id="ekran-ilk" hidden>
+  <h1>ŞİFRELERİM</h1>
+  <form id="ilk-form" autocomplete="off">
+    <p>Bir ana parola belirle. Uygulama her zaman bununla açılır.</p>
+    <div class="kart">
+      <label for="ilk-parola">Ana parola (en az 8 karakter)</label>
+      <input id="ilk-parola" type="password" minlength="8" required autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+      <label for="ilk-parola2">Ana parola (tekrar)</label>
+      <input id="ilk-parola2" type="password" required autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+    </div>
+    <p class="uyari">Ana parolayı unutursan kayıtlar geri getirilemez.</p>
+    <p id="ilk-hata" class="hata" role="alert"></p>
+    <button id="ilk-kur" class="ana" type="submit">Başla</button>
+  </form>
+  <button id="ilk-geri-yukle" type="button">Yedekten yükle</button>
+</section>
+
+<section id="ekran-kilit" hidden>
+  <h1>ŞİFRELERİM</h1>
+  <form id="kilit-form" autocomplete="off">
+    <div class="kart">
+      <label for="kilit-parola">Ana parola</label>
+      <input id="kilit-parola" type="password" required autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+    </div>
+    <p id="kilit-hata" class="hata" role="alert"></p>
+    <button id="kilit-ac" class="ana" type="submit">Aç</button>
+  </form>
+</section>
+
+<section id="ekran-liste" hidden>
+  <header>
+    <h1>ŞİFRELERİM</h1>
+    <button id="ekle" class="ana kisa" type="button">+ Ekle</button>
+  </header>
+  <form id="ara-form" role="search" autocomplete="off">
+    <input id="arama" type="search" placeholder="Ara" aria-label="Ara" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+    <button id="ara-dugme" class="kisa" type="submit">Ara</button>
+  </form>
+  <ul id="liste" class="kart"></ul>
+  <p id="liste-bos" class="soluk"></p>
+  <footer>
+    <button id="yedek-al" type="button">Yedek al</button>
+    <button id="yedek-yukle" type="button">Yedekten yükle</button>
+    <button id="kilitle" type="button">Kilitle</button>
+    <p id="yedek-durum" class="soluk"></p>
+  </footer>
+</section>
+
+<section id="ekran-form" hidden>
+  <h1 id="form-baslik">Kayıt</h1>
+  <form id="kayit-form" autocomplete="off">
+    <div class="kart">
+      <label for="ad">Uygulama adı</label>
+      <input id="ad" type="text" required autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+      <label for="kullanici">Kullanıcı adı</label>
+      <div class="satir">
+        <input id="kullanici" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+        <button id="kopyala-kullanici" class="kisa" type="button" aria-label="Kullanıcı adını kopyala">Kopyala</button>
+      </div>
+      <label for="mail">Mail adresi</label>
+      <div class="satir">
+        <input id="mail" type="text" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+        <button id="kopyala-mail" class="kisa" type="button" aria-label="Mail adresini kopyala">Kopyala</button>
+      </div>
+      <label for="sifre">Şifre</label>
+      <div class="satir">
+        <input id="sifre" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+        <button id="goster" class="kisa" type="button">Göster</button>
+        <button id="kopyala-sifre" class="kisa" type="button" aria-label="Şifreyi kopyala">Kopyala</button>
+      </div>
+    </div>
+    <p id="form-hata" class="hata" role="alert"></p>
+    <button id="kaydet" class="ana" type="submit">Kaydet</button>
+  </form>
+  <button id="vazgec" type="button">Vazgeç</button>
+  <button id="sil" class="tehlike" type="button">Sil</button>
+</section>
+
+<section id="ekran-yukle" hidden>
+  <h1>Yedekten yükle</h1>
+  <form id="yukle-form" autocomplete="off">
+    <div class="kart">
+      <label for="yukle-dosya">Yedek dosyası</label>
+      <input id="yukle-dosya" type="file" required>
+      <label for="yukle-parola">Yedeğin ana parolası</label>
+      <input id="yukle-parola" type="password" required autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+    </div>
+    <p class="uyari">Yükledikten sonra uygulama, yedeğin ana parolasıyla açılır.</p>
+    <p id="yukle-hata" class="hata" role="alert"></p>
+    <button id="yukle-tamam" class="ana" type="submit">Yükle</button>
+  </form>
+  <button id="yukle-vazgec" type="button">Vazgeç</button>
+</section>
+
+</main>
+<p id="bildirim" role="status"></p>
+</body>
+</html>
