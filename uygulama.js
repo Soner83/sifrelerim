@@ -69,6 +69,7 @@ function basla() {
 
 function listeyiCiz() {
   const bulunan = ara(oturum.kayitlar, $('arama').value);
+  $('sayac').textContent = oturum.kayitlar.length;
   $('liste').replaceChildren(...bulunan.map((kayit) => {
     const satir = document.createElement('li');
     const dugme = document.createElement('button');

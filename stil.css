@@ -23,6 +23,10 @@ body.gizli main { visibility: hidden; }
 h1 { font-size: 28px; margin: 0 0 12px; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 header h1 { margin: 0; }
+#sayac {
+  display: inline-block; min-width: 30px; padding: 2px 9px; border-radius: 15px; vertical-align: 3px;
+  font-size: 17px; text-align: center; color: var(--ana-yazi); background: var(--ana);
+}
 .kart { background: var(--kart); border-radius: 14px; padding: 14px; margin: 0 0 12px; }
 .adimlar { padding-left: 36px; }
 .adimlar li { padding: 6px 0; }
